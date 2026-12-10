@@ -23,7 +23,7 @@ char chap3Menu();
 
 void tipTaxCalc();
 void tempConvert();
-//void avgTestScores();
+void avgTestScores();
 //void fullName();
 
 // -----------------------------MAIN STARTS HERE-----------------------------
@@ -230,8 +230,8 @@ void chapter3() {
 		case 'X': return; break;
 		case 'A': tipTaxCalc(); break;
 		case 'B': tempConvert(); break;
-		/*case 'C': avgTestScores(); break;
-		case 'D': fullName();break;*/
+		case 'C': avgTestScores(); break;
+		//case 'D': fullName();break;*/
 		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -337,7 +337,7 @@ void tempConvert(){
 				cout << "\n\tConversion: " << initFahrenheit << char(248) << "F" << " -------> " << cTemp << char(248) << "C";
 
 				break;
-			};
+			}
 			case 2: {
 
 				double initCelsius = inputDouble("\n\tEnter a Degree in Celsius: ");
@@ -367,5 +367,17 @@ void tempConvert(){
 		}
 
 	} while(again);
+}
+
+void avgTestScores(){
+	
+	const int SIZE = 3;
+	double scores [SIZE];
+
+	for (int i = 0; i < SIZE; i++){
+		
+		cout << "\n\tEnter a score for score " << i + 1 << ": ";
+		cin >> scores[i];
+	}
 
 }
