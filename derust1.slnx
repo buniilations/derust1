@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="derust1/derust1.vcxproj" />
+  <Project Path="derust1/derust1.vcxproj" Id="b3f8aba1-e70e-4d48-8a07-4a48e98a0fa0" />
 </Solution>

@@ -23,8 +23,8 @@ char chap3Menu();
 
 void tipTaxCalc();
 void tempConvert();
-void avgTestScores();
-void fullName();
+//void avgTestScores();
+//void fullName();
 
 // -----------------------------MAIN STARTS HERE-----------------------------
 int main() {
@@ -36,6 +36,7 @@ int main() {
 			
 			case 0: exit(0);
 			case 1: introChap(); break;
+			case 2: chapter3(); break;
 			default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -110,6 +111,7 @@ char introMenu(){
 
 void basicPrint(){
 	
+	cout << "\n\tOutput";
 	cout << "\n\t" << string(50, 196) << "\n";
 
 	string name = "Unknown";
@@ -121,11 +123,49 @@ void basicPrint(){
 	string number = "xxx-xxx-xxxx";
 	number = inputString("\n\tEnter your phone number (xxx-xxx-xxxx): ", false);
 
+
+
+	if (name == "Ellen Joe" || name == "ellen joe"){
+		
+		SetConsoleOutputCP(CP_UTF8);
+		cout << "\n\t" << R"(
+
+	⣿⣿⣿⣿⣿⡿⣣⣾⣷⠌⡻⡏⣫⡆⢦⡀⠀⢠⢒⠂⠀⠀⠀⠀⠀⣶⣶⠆⠀⠠⠬⡒⡀⢰⣶⠀⠝⠰⡿⠆⠰⣼⣿⣿⡌⣩⡙⣿⣿⣿
+	⣿⣿⣿⠿⠟⣴⣿⣿⡟⠀⡗⡌⠁⠠⠘⠛⣰⡄⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠈⠐⠄⠉⠀⠄⠓⣔⠇⣇⠹⡿⢏⣼⣿⣿⡌⣿⣿
+	⣿⣿⠋⣰⣬⣍⠩⣽⠁⠀⠋⠑⡁⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠇⠀⡀⠁⠛⡠⢰⣿⣿⣿⣿⣿⢸⣿
+	⣿⢏⣼⣿⣿⣿⣿⡎⡡⠿⢠⣓⠉⠂⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⠀⠀⡃⠀⠀⡆⠿⢟⣛⣙⢏⣼⣿
+	⣿⣌⢿⣿⣿⣿⠿⠒⡀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡰⣿⣿⣿⡇⣼⣿⣿
+	⣿⣿⡎⢛⡛⣓⢫⡧⡔⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠁⢣⢠⣙⣿⣷⣌⢻⣿
+	⣿⣿⡇⣿⣿⣦⣶⠘⡇⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢈⠂⠵⡎⣿⡿⣰⣿
+	⣿⣿⣷⣶⡆⠈⠁⢰⡇⠀⠀⠃⠀⠀⠀⠈⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠆⠾⠟⢰⣿⣿
+	⣿⣿⣿⡿⡈⡄⠀⠘⠁⠀⠀⠀⠀⠀⠀⣇⢳⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣿⣿⣿⣿
+	⣿⣿⣿⡇⢡⠃⠀⠀⠀⠀⠀⠀⠀⠀⢠⢣⡌⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠂⠀⠀⠀⠀⢻⣿⣿⣿
+	⣿⣿⣿⡇⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠨⣛⣛⣊⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠀⠀⠀⠀⡆⠈⣿⣿⣿
+	⣿⣿⣿⡇⣿⢃⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣧⡲⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢹⣿⣿
+	⣿⣿⣿⡇⠇⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣟⠛⢛⣉⡐⠀⠃⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⢃⠘⢸⣿⣿
+	⣿⣧⡭⢡⠐⠻⠀⠀⠀⣠⠀⠀⠈⠀⠈⠀⣀⠀⠁⠀⠈⠐⠂⣠⣒⣬⣾⣴⣤⣠⠀⠀⠀⠀⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡞⢀⣾⣿⣿
+	⠿⣋⣴⣿⡿⠁⠀⠀⠀⠁⠄⠀⠀⠀⠙⠶⣿⡀⠀⠀⣀⣰⣶⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣦⡂⠀⠀⠀⠀⠀⠀⠀⠀⠀⡈⢠⣿⣿⣿⣿
+	⣧⠻⠟⠋⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⢤⣤⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠍⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣶⣿⣿⣿⣿⣿
+	⣷⣶⣦⣶⣶⣶⡞⠀⠀⠀⠀⠈⠁⠀⠀⠠⠀⣀⣙⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⡵⢀⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣿⣿⣿⣿⣿⣿
+	⣿⣿⣿⡿⠟⠋⠀⠀⠀⣠⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣟⣻⣿⣿⣿⣿⣭⣶⠖⠀⠀⠀⠀⠀⠀⢀⢸⣿⣿⣿⣿⣿⣿⣿⣿
+	⣿⣿⣦⣤⣤⣤⣤⣤⣾⠏⢠⣾⠀⠀⠀⠀⠀⠀⠙⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠘⣸⣿⣿⣿⣿⣿⣿⣿⣿
+	⣿⣿⣿⡿⢟⣟⢿⣿⠇⣾⣧⢻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠻⠿⣿⠿⢋⣡⠀⠀⠀⠀⢀⠀⠀⠀⡀⠀⠀⣌⣩⠿⠿⠿⣿⣿⣿⣿
+	⣿⡿⣫⣾⣿⣿⣎⡴⣿⣿⣿⡎⠀⠀⠀⢠⠀⠀⠀⡦⡀⠀⠀⠀⠛⠀⠐⠚⠋⠉⠀⠀⠀⣴⠀⠀⠂⣾⣐⡀⠘⢈⣵⣾⣿⣷⣌⢿⣿⣿
+	⢫⣾⣿⣿⣿⣿⣿⢠⢻⣿⣿⣇⣀⣠⢀⠆⢀⠤⣴⠠⡀⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠢⠂⠀⡄⢹⢏⢅⣴⣿⣿⣿⣿⣿⣿⣦⠻⣿
+	⣿⣿⣿⣿⣿⣿⣿⣧⢳⡹⣿⣿⠸⡫⢊⠂⠈⡿⠢⣱⢡⠩⣤⣀⢰⢀⢀⡀⣀⣀⠀⢠⣷⠀⠇⢰⣇⠊⢠⣿⣿⣿⣿⣿⡿⣱⣿⡿⣷⡙
+	⠿⣿⣿⡹⣿⣿⣿⢟⡣⠱⢹⣿⡇⠔⢹⠸⣀⠁⠱⣋⢰⣷⠘⡟⢸⢸⠸⣿⡟⢡⡇⣿⡿⠀⠀⢱⠂⠠⢸⣿⣿⣿⣿⢏⣼⠟⣋⣴⣿⣷
+	⠊⣿⣿⣷⡹⠟⣡⡞⢰⠲⢉⡄⣓⣔⠸⡅⢝⡔⢠⡘⠄⠋⣼⣷⠨⣸⢁⣿⣧⡻⠇⡿⠁⠐⠘⠈⠀⢒⠿⣿⣿⡟⡁⣫⣴⣾⣿⣿⣿⠏
+	)";
+
+		SetConsoleOutputCP(437);
+	}
+
 	cout << "\n\tName: " << name << "\n\tAddress: " << address << "\n\tNumber: " << number;
 }
 
 void asciiArt() {
 	
+	cout << "\n\tOutput";
 	cout << "\n\t" << string(50, 196) << "\n";
 
 	SetConsoleOutputCP(CP_UTF8);
@@ -167,6 +207,7 @@ void printSizeof(){
 	char letter = 'X';
 	string text = "Esse est percipi";
 
+	cout << "\n\tOutput";
 	cout << "\n\t" << string(50, 196) << "\n";
 
 	cout << "\n\tInteger Value: " << intNum << " || Integer Size: " << sizeof(intNum);
@@ -184,13 +225,13 @@ void chapter3() {
 
 		system("cls");
 
-		switch (introMenu()) {
+		switch (chap3Menu()) {
 
 		case 'X': return; break;
 		case 'A': tipTaxCalc(); break;
-		/*case 'B': asciiArt(); break;
-		case 'C': printSizeof(); break;
-		case 'D': break;*/
+		case 'B': tempConvert(); break;
+		/*case 'C': avgTestScores(); break;
+		case 'D': fullName();break;*/
 		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -220,5 +261,111 @@ char chap3Menu() {
 void tipTaxCalc(){
 	
 	double mealPrice = 0.0, tax = 0.0, tip = 0.0, total = 0.0;
+
+	mealPrice = inputDouble("\n\tEnter the meal price: ", true);
+
+	do {
+
+		tax = inputDouble("\n\tEnter the tax rate (as a decimal): ", true);
+
+		if (tax > 1) {
+			cout << "\n\tError. Tax rate must be a decimal (e.g., 0.08).\n\t";
+			system("pause");
+		}
+
+	}while (tax > 1);
+
+	do {
+
+		tip = inputDouble("\n\tEnter the tip rate (as a decimal): ", true);
+		if (tip > 1) {
+			cout << "\n\tError. Tip must be a decimal (e.g., 0.15).\n\t";
+			system("pause");
+		}
+
+	}while (tip > 1);
+
+	double taxAmnt = mealPrice * tax;
+	double tipAmnt = mealPrice * tip;
+
+	double taxPercent = tax * 100;
+	double tipPercent = tip * 100;
+
+	total = (mealPrice + taxAmnt + tipAmnt);
+
+	cout << "\n\tOutput";
+	cout << "\n\t" << string(50, 196);
+
+	cout << fixed << setprecision(2);
+	cout << "\n\tInitial Meal Price: $" << mealPrice;
+
+	cout << fixed << setprecision(1);
+	cout << "\n\tTax Rate: " << taxPercent << "%";
+	cout << "\n\tTip Rate: " << tipPercent << "%";
+	
+	cout << fixed << setprecision(2);
+	cout << "\n\tTotal: $" << total;
+}
+
+// this function uses lambda functions 
+void tempConvert(){
+	
+	bool again = false;
+	system("cls");
+
+	do{
+
+		cout << "\n\tWhich would you like to convert from?";
+		cout << "\n\t" << string(50, 196);
+		cout << "\n\t1. Fahrenheit to Celsius";
+		cout << "\n\t2. Celsius to Fahrenheit";
+		cout << "\n\t" << string(50, 196);
+		int option = inputInteger("\n\tOption: ", 1, 2);
+
+		switch (option) {
+
+			case 1: {
+
+				double initFahrenheit = inputDouble("\n\tEnter a Degree in Fahrenheit: ");
+				// lambda function that does conversion math 
+				auto fToC = [](double f) { return (f - 32.0) * (5.0 / 9.0); }; // note to self: do double division next time dumbass
+
+				double cTemp = fToC(initFahrenheit);
+
+				cout << "\n\tOutput";
+				cout << "\n\t" << string(50, 196);
+				cout << "\n\tConversion: " << initFahrenheit << char(248) << "F" << " -------> " << cTemp << char(248) << "C";
+
+				break;
+			};
+			case 2: {
+
+				double initCelsius = inputDouble("\n\tEnter a Degree in Celsius: ");
+				auto cToF = [](double c) { return (c * (9.0 / 5.0)) + 32.0; };
+
+				double cTemp = cToF(initCelsius);
+
+				cout << "\n\tOutput";
+				cout << "\n\t" << string(50, 196);
+				cout << "\n\tConversion: " << initCelsius << char(248) << "C" << " -------> " << cTemp << char(248) << "F";
+
+				break;
+			}
+
+			default: cout << "\n\tPlease Enter a Valid Option."; break;
+		}
+
+		char yesNo = inputChar("\n\n\tWould You Like to Convert More Temperatures? (Y/N): ", static_cast<string>("YN"));
+
+		if (yesNo == 'N') {
+		
+			again = false;
+		}
+		else {
+		
+			again = true;
+		}
+
+	} while(again);
 
 }
