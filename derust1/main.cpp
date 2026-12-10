@@ -24,7 +24,16 @@ char chap3Menu();
 void tipTaxCalc();
 void tempConvert();
 void avgTestScores();
-//void fullName();
+void fullName();
+
+// chapter 4
+void chapter4();
+char chap4Menu();
+
+void letterGrade();
+void leapYear();
+void simpleCalc();
+void shippingCost();
 
 // -----------------------------MAIN STARTS HERE-----------------------------
 int main() {
@@ -37,6 +46,7 @@ int main() {
 			case 0: exit(0);
 			case 1: introChap(); break;
 			case 2: chapter3(); break;
+			case 3: chapter4(); break;
 			default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -54,7 +64,7 @@ int menuOption(){
 	system("cls");
 
 	cout << "\n\t" << R"(NOTE: This Project does not cover every single topic that I've learned.
-	This project in particular only covers Chapters 1-9.
+	This project in particular only covers Chapters 1-5.
 	
 	)";
 
@@ -231,7 +241,7 @@ void chapter3() {
 		case 'A': tipTaxCalc(); break;
 		case 'B': tempConvert(); break;
 		case 'C': avgTestScores(); break;
-		//case 'D': fullName();break;*/
+		case 'D': fullName();break;
 		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -372,12 +382,144 @@ void tempConvert(){
 void avgTestScores(){
 	
 	const int SIZE = 3;
+	double sum = 0.0;
 	double scores [SIZE];
 
-	for (int i = 0; i < SIZE; i++){
+		for (int i = 0; i < SIZE; i++){
 		
-		cout << "\n\tEnter a score for score " << i + 1 << ": ";
-		cin >> scores[i];
-	}
+			cout << "\n\tEnter a score for score " << i + 1 << ": ";
+			cin >> scores[i];
+		}
+
+	auto calcAvg = [](double *scores, double sum) {
+		
+		for (int i = 0; i < SIZE; i++){
+		
+			sum += scores[i];
+		}
+
+		return sum / SIZE;
+	};
+	
+	double avg = calcAvg(scores, sum);
+
+	cout << fixed << setprecision(1);
+	cout << "\n\tThe average of the three scores is: " << avg;
+}
+
+void fullName(){
+
+	string name = inputString("\n\tEnter your name: ", true);
+
+	SetConsoleOutputCP(CP_UTF8);
+	cout << "\n\tYour name: " << name << "（˶′◡‵˶）";
+
+	SetConsoleOutputCP(437);
+}
+
+
+// CHAPTER 4 STARTS HERE
+void chapter4() {
+
+	do {
+
+		system("cls");
+
+		switch (chap4Menu()) {
+
+		case 'X': return; break;
+		case 'A': letterGrade(); break;
+		case 'B': leapYear(); break;
+		case 'C': simpleCalc(); break;
+		case 'D': shippingCost();break;
+		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
+		}
+
+		cout << "\n\n\t";
+		system("pause");
+
+	} while (true);
+}
+
+char chap4Menu() {
+
+	system("cls");
+
+	cout << "\n\tChapter 4: Making Decisions";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\tA. Letter Grade from Numeric Score";
+	cout << "\n\tB. Leap Year Checker";
+	cout << "\n\tC. Simple Calculator";
+	cout << "\n\tD. Shipping Costs";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\tX. Exit";
+	cout << "\n\t" << string(50, 205);
+
+	return inputChar("\n\tOption: ", static_cast<string>("ABCDX"));
+}
+
+/*void letterGrade();
+void leapYear();
+void simpleCalc();
+void shippingCost();*/
+
+void letterGrade(){
+	
+	bool maxScore = false;
+	char gradeLetter = 'F';
+
+	do{
+		
+		maxScore = false;
+		double score = inputDouble("\n\tEnter your numeric score (1 - 100): ", true);
+
+		if (score > 100) {
+
+			cout << "\n\tError. Score needs to be below 100\n";
+			maxScore = true;
+		}
+		else if (score <= 100 && score >= 90){
+			
+			gradeLetter = 'A';
+		}
+		else if (score <= 89 && score >= 80) {
+
+			gradeLetter = 'B';
+		}
+		else if (score <= 79 && score >= 70) {
+
+			gradeLetter = 'C';
+		}
+		else if (score <= 69 && score >= 60) {
+
+			gradeLetter = 'D';
+		}
+		else if(score <= 59 && score >= 0){
+
+			gradeLetter = 'F';
+		}
+		else{
+		
+			cout << "\n\tError. Score cannot be a negative.\n";
+			maxScore = true;
+		}
+
+	}while(maxScore);
+	
+	cout << "\n\tYour letter grade is: " << gradeLetter;
+}
+
+void leapYear(){
+	
+
+}
+
+void simpleCalc(){
+	
+
+}
+
+void shippingCost(){
+	
 
 }
