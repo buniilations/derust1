@@ -511,12 +511,35 @@ void letterGrade(){
 
 void leapYear(){
 	
+	int year = inputInteger("\n\tEnter a year: ", 0, 2026);
 
+	if (year % 4 == 0){
+	
+		cout << "\n\tLeap Year (366 days).";
+	}
+	else {
+		
+		cout << "\n\tNot a leap year (365 days).";
+	}
 }
 
 void simpleCalc(){
 	
+	system("cls");
 
+	double num1 = 0.0, num2 = 0.0;
+	
+	cout << "\n\tSimple Calculator";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\t1. Addition";
+	cout << "\n\t2. Subtraction";
+	cout << "\n\t3. Multiplication";
+	cout << "\n\t4. Division";
+	cout << "\n\t5. Square Root";
+	cout << "\n\t" << string(50, 196);
+	int option = inputInteger("\n\tOption: ", 0, 5);
+
+	
 }
 
 void shippingCost(){
