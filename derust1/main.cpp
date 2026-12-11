@@ -4,6 +4,7 @@
 #include <cstring>
 #include <Windows.h>
 #include "input.h"
+#include <cmath>
 using namespace std;
 
 // -----------------------------FUNCTION PROTOTYPES-----------------------------
@@ -35,6 +36,10 @@ void leapYear();
 void simpleCalc();
 void shippingCost();
 
+// chapter 5
+//void chapter5();
+//char chap5Menu();
+
 // -----------------------------MAIN STARTS HERE-----------------------------
 int main() {
 	
@@ -64,7 +69,8 @@ int menuOption(){
 	system("cls");
 
 	cout << "\n\t" << R"(NOTE: This Project does not cover every single topic that I've learned.
-	This project in particular only covers Chapters 1-5.
+	This project in particular only covers Chapters 1-5 from Starting out with C++ from Control Structures to 
+	Objects by Tony Gaddis.
 	
 	)";
 
@@ -87,7 +93,6 @@ void introChap(){
 	do{
 	
 		system("cls");
-
 		switch(introMenu()){
 			
 			case 'X': return; break;
@@ -417,7 +422,6 @@ void fullName(){
 	SetConsoleOutputCP(437);
 }
 
-
 // CHAPTER 4 STARTS HERE
 void chapter4() {
 
@@ -457,11 +461,6 @@ char chap4Menu() {
 
 	return inputChar("\n\tOption: ", static_cast<string>("ABCDX"));
 }
-
-/*void letterGrade();
-void leapYear();
-void simpleCalc();
-void shippingCost();*/
 
 void letterGrade(){
 	
@@ -539,10 +538,150 @@ void simpleCalc(){
 	cout << "\n\t" << string(50, 196);
 	int option = inputInteger("\n\tOption: ", 0, 5);
 
-	
+	switch (option){
+
+		case 1: {
+
+			system("cls");
+			cout << "\n\tAddition";
+			cout << "\n\t" << string(50, 196);
+
+			num1 = inputDouble("\n\tEnter number 1: ");
+			num2 = inputDouble("\n\tEnter number 2: ");
+
+			auto addition = [](double num1, double num2){ return num1 + num2; };
+
+			double sum = addition(num1, num2);
+
+			cout << "\n\tExpression: " << num1 << " + " << num2;
+			cout << "\n\tAnswer: " << sum;
+			break;
+		}
+		case 2: {
+
+			system("cls");
+			cout << "\n\tSubtraction";
+			cout << "\n\t" << string(50, 196);
+
+			num1 = inputDouble("\n\tEnter number 1: ");
+			num2 = inputDouble("\n\tEnter number 2: ");
+
+			auto subtraction = [](double num1, double num2) { return num1 - num2; };
+
+			double sum = subtraction(num1, num2);
+
+			cout << "\n\tExpression: " << num1 << " - " << num2;
+			cout << "\n\tAnswer: " << sum;
+			break;
+		}
+		case 3: {
+			
+			system("cls");
+			cout << "\n\tMultiplication";
+			cout << "\n\t" << string(50, 196);
+
+			num1 = inputDouble("\n\tEnter number 1: ");
+			num2 = inputDouble("\n\tEnter number 2: ");
+
+			auto multiplication = [](double num1, double num2) { return num1 * num2; };
+
+			double sum = multiplication(num1, num2);
+
+			SetConsoleOutputCP(CP_UTF8);
+			cout << "\n\tExpression: " << num1 << " \xC3\x97 " << num2;
+			cout << "\n\tAnswer: " << sum;
+			SetConsoleOutputCP(437);
+
+			break;
+		}
+		case 4: {
+
+			do{
+
+				system("cls");
+				cout << "\n\tDivision";
+				cout << "\n\t" << string(50, 196);
+
+				num1 = inputDouble("\n\tEnter the dividend: ");
+				num2 = inputDouble("\n\tEnter the divisor: ");
+
+				if (num2 == 0) {
+
+					cout << "\n\tError. Divisor cannot be zero.\n";
+				}
+
+			}while(num2 == 0);
+			
+			auto division = [](double num1, double num2) { return num1 / num2; };
+
+			double sum = division(num1, num2);
+
+			cout << "\n\tExpression: " << num1 << " \xF6 " << num2;
+			cout << "\n\tAnswer: " << sum;
+
+			break;
+		}
+		case 5: {
+
+			system("cls");
+			cout << "\n\tSquare Root";
+			cout << "\n\t" << string(50, 196);
+
+			num1 = inputDouble("\n\tEnter the number you would like to square root: ");
+
+			auto squared = [](double num1) { return sqrt(num1); };
+
+			double sum = squared(num1);
+
+			cout << "\n\tExpression: \xFB" << num1;
+			cout << "\n\tAnswer: " << sum;
+
+			break;
+		}
+		default: cout << "\n\tError. Please choose a valid option.";
+	}
 }
 
 void shippingCost(){
 	
+	system("cls");
 
+	bool weightInvalid = false;
+	double weight = 0.0;
+	double cost = 0.0;
+
+	cout << "\n\tShipping Costs";
+	cout << "\n\t" << string(50, 196);
+	
+	do{
+		
+		weightInvalid = false;
+		weight = inputDouble("\n\tEnter the weight of the package: ");
+
+		if (weight <= 0) {
+
+			cout << "\n\tError. Invalid Weight\n";
+			weightInvalid = true;
+		}
+		else if (weight > 0 && weight <= 2) {
+
+			cost = 5.00;
+		}
+		else if (weight > 2 && weight <= 10) {
+
+			cost = 12.50;
+		}
+		else if (weight > 10 && weight <= 50) {
+
+			cost = 25.00;
+		}
+		else {
+
+			cout << "\n\tError. Weight is too great and will not be shipped.\n";
+			weightInvalid = true;
+		}
+	}while(weightInvalid);
+		
+
+	cout << "\n\tYour cost is: $" << cost;
 }
