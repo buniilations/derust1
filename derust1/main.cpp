@@ -5,6 +5,7 @@
 #include <Windows.h>
 #include "input.h"
 #include <cmath>
+#include <fstream>
 using namespace std;
 
 // -----------------------------FUNCTION PROTOTYPES-----------------------------
@@ -37,8 +38,14 @@ void simpleCalc();
 void shippingCost();
 
 // chapter 5
-//void chapter5();
-//char chap5Menu();
+void chapter5();
+char chap5Menu();
+
+void sumOfNums();
+void multiTable();
+void inputVal();
+void fileAvg();
+void fileListNames();
 
 // -----------------------------MAIN STARTS HERE-----------------------------
 int main() {
@@ -52,6 +59,7 @@ int main() {
 			case 1: introChap(); break;
 			case 2: chapter3(); break;
 			case 3: chapter4(); break;
+			case 4: chapter5(); break;
 			default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -684,4 +692,118 @@ void shippingCost(){
 		
 
 	cout << "\n\tYour cost is: $" << cost;
+}
+
+// CHAPTER 5 STARTS HERE
+
+//void sumOfNums();
+//void multiTable();
+//void inputVal();
+//void fileAvg();
+//void fileListNames();
+void chapter5() {
+
+	do {
+
+		system("cls");
+
+		switch (chap5Menu()) {
+
+		case 'X': return; break;
+		case 'A': sumOfNums(); break;
+		case 'B': multiTable(); break;
+		case 'C': inputVal(); break;
+		case 'D': fileAvg();break;
+		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
+		}
+
+		cout << "\n\n\t";
+		system("pause");
+
+	} while (true);
+}
+
+char chap5Menu() {
+
+	system("cls");
+
+	cout << "\n\tChapter 5: Loops and Files";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\tA. Letter Grade from Numeric Score";
+	cout << "\n\tB. Leap Year Checker";
+	cout << "\n\tC. Simple Calculator";
+	cout << "\n\tD. Shipping Costs";
+	cout << "\n\tE. Shipping Costs";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\tX. Exit";
+	cout << "\n\t" << string(50, 205);
+
+	return inputChar("\n\tOption: ", static_cast<string>("ABCDEX"));
+}
+
+
+void sumOfNums(){
+
+	system("cls");
+
+	const int SIZE = 5;
+	double num [SIZE];
+	double sum = 0.0;
+
+	for (int i = 0; i < SIZE; i++){
+		
+		cout << "\n\tEnter a number at index " << i << ": ";
+		cin >> num[i];
+	}
+
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\tValues in the array: ";
+
+	for (int i = 0; i < SIZE; i++){
+	
+		cout << num[i] << " ";
+	}
+
+	cout << "\n\tSum of all values: ";
+	
+	for (int i = 0; i < SIZE; i++){
+		
+		sum += num[i];
+	}
+
+	cout << sum;
+}
+
+void multiTable(){
+
+	system("cls");
+
+	const int rows = 12;
+	const int cols = 12; 
+	int table [rows][cols] = {
+	{1, 2, 3, 4, 5},
+	{2, 4, 6, 8 ,10},
+	{3, 6 ,9, 12, 15},
+	{4, 8, 12, 16, 20},
+	{5, 10, 15, 20, 25}
+	};
+
+	cout << "\n\tMultiplication Table (up to 5)";
+	cout << "\n\t" << string(100, 196);
+
+}
+
+void inputVal(){
+	
+	system("cls");
+}
+
+void fileAvg(){
+	
+	system("cls");
+}
+
+void fileListNames(){
+
+	system("cls");
 }
