@@ -101,7 +101,7 @@ void introChap(){
 	do{
 	
 		system("cls");
-		switch(introMenu()){
+		switch(introMenu()){ // second menu for the introduction projects
 			
 			case 'X': return; break;
 			case 'A': basicPrint(); break;
@@ -132,9 +132,10 @@ char introMenu(){
 	return inputChar("\n\tOption: ", static_cast<string>("ABCX"));
 }
 
+// chapter functions start here
 void basicPrint(){
 	
-	cout << "\n\tOutput";
+	cout << "\n\tOutput"; // yes the output displays are inconsistent as fuck and im not sorry. gfy.
 	cout << "\n\t" << string(50, 196) << "\n";
 
 	string name = "Unknown";
@@ -144,13 +145,13 @@ void basicPrint(){
 	address = inputString("\n\tEnter your address: ", true);
 
 	string number = "xxx-xxx-xxxx";
-	number = inputString("\n\tEnter your phone number (xxx-xxx-xxxx): ", false);
+	number = inputString("\n\tEnter your phone number (xxx-xxx-xxxx): ", false); // i was gonna do input validation here but im too lazy. 
 
 
 
-	if (name == "Ellen Joe" || name == "ellen joe"){
+	if (name == "Ellen Joe" || name == "ellen joe"){ // yes this is hardcoded, fuck you
 		
-		SetConsoleOutputCP(CP_UTF8);
+		SetConsoleOutputCP(CP_UTF8); // sets the unicode formatting to UTF8 so that the ascii art works
 		cout << "\n\t" << R"(
 
 	⣿⣿⣿⣿⣿⡿⣣⣾⣷⠌⡻⡏⣫⡆⢦⡀⠀⢠⢒⠂⠀⠀⠀⠀⠀⣶⣶⠆⠀⠠⠬⡒⡀⢰⣶⠀⠝⠰⡿⠆⠰⣼⣿⣿⡌⣩⡙⣿⣿⣿
@@ -180,7 +181,7 @@ void basicPrint(){
 	⠊⣿⣿⣷⡹⠟⣡⡞⢰⠲⢉⡄⣓⣔⠸⡅⢝⡔⢠⡘⠄⠋⣼⣷⠨⣸⢁⣿⣧⡻⠇⡿⠁⠐⠘⠈⠀⢒⠿⣿⣿⡟⡁⣫⣴⣾⣿⣿⣿⠏
 	)";
 
-		SetConsoleOutputCP(437);
+		SetConsoleOutputCP(437); // sets the console output back to the default (437) so that string() (and other elements) doesnt break
 	}
 
 	cout << "\n\tName: " << name << "\n\tAddress: " << address << "\n\tNumber: " << number;
@@ -193,6 +194,7 @@ void asciiArt() {
 
 	SetConsoleOutputCP(CP_UTF8);
 
+	// uses R"()" to display a multiline string without one bajillion cout lines
 	cout << "\n" << R"(	   ⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⣿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣈⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -223,12 +225,13 @@ void asciiArt() {
 
 void printSizeof(){
 	
+	// i would make this user input but im also too lazy for that
 	int intNum = 10;
 	float floatNum = 10.6;
 	double doubleNum = 21.37;
 	bool booleanVar = false;
 	char letter = 'X';
-	string text = "Esse est percipi";
+	string text = "Esse est percipi"; // philosophy
 
 	cout << "\n\tOutput";
 	cout << "\n\t" << string(50, 196) << "\n";
@@ -281,24 +284,25 @@ char chap3Menu() {
 	return inputChar("\n\tOption: ", static_cast<string>("ABCDX"));
 }
 
+// chapter functions start here
 void tipTaxCalc(){
 	
-	double mealPrice = 0.0, tax = 0.0, tip = 0.0, total = 0.0;
+	double mealPrice = 0.0, tax = 0.0, tip = 0.0, total = 0.0; // declaration and initialization of price, tip, tax, and total variables
 
 	mealPrice = inputDouble("\n\tEnter the meal price: ", true);
 
-	do {
+	do { // uses do while loop to make sure that the tax rate is less than 1 to fit the decimal format
 
-		tax = inputDouble("\n\tEnter the tax rate (as a decimal): ", true);
+		tax = inputDouble("\n\tEnter the tax rate (as a decimal): ", true); // inputDouble(string prompt,bool posNeg)
 
 		if (tax > 1) {
 			cout << "\n\tError. Tax rate must be a decimal (e.g., 0.08).\n\t";
 			system("pause");
 		}
 
-	}while (tax > 1);
+	}while (tax > 1); 
 
-	do {
+	do { // same input validation as the tax but for the tip
 
 		tip = inputDouble("\n\tEnter the tip rate (as a decimal): ", true);
 		if (tip > 1) {
@@ -308,13 +312,13 @@ void tipTaxCalc(){
 
 	}while (tip > 1);
 
-	double taxAmnt = mealPrice * tax;
-	double tipAmnt = mealPrice * tip;
+	double taxAmnt = mealPrice * tax; // this is the total amount of tax that will be added to the final price 
+	double tipAmnt = mealPrice * tip; // total amnt of tip that will be added to final price 
 
-	double taxPercent = tax * 100;
+	double taxPercent = tax * 100; // this is only for the final display
 	double tipPercent = tip * 100;
 
-	total = (mealPrice + taxAmnt + tipAmnt);
+	total = (mealPrice + taxAmnt + tipAmnt); // calculates the total
 
 	cout << "\n\tOutput";
 	cout << "\n\t" << string(50, 196);
@@ -338,7 +342,7 @@ void tempConvert(){
 
 	do{
 
-		cout << "\n\tWhich would you like to convert from?";
+		cout << "\n\tWhich would you like to convert from?"; // menu to choose between cToF or fToC
 		cout << "\n\t" << string(50, 196);
 		cout << "\n\t1. Fahrenheit to Celsius";
 		cout << "\n\t2. Celsius to Fahrenheit";
@@ -347,7 +351,7 @@ void tempConvert(){
 
 		switch (option) {
 
-			case 1: {
+			case 1: { // conversion from fahrenheit to celsius 
 
 				double initFahrenheit = inputDouble("\n\tEnter a Degree in Fahrenheit: ");
 				// lambda function that does conversion math 
@@ -361,7 +365,7 @@ void tempConvert(){
 
 				break;
 			}
-			case 2: {
+			case 2: { // conversion from celsius to fahrenheit
 
 				double initCelsius = inputDouble("\n\tEnter a Degree in Celsius: ");
 				auto cToF = [](double c) { return (c * (9.0 / 5.0)) + 32.0; };
@@ -378,7 +382,7 @@ void tempConvert(){
 			default: cout << "\n\tPlease Enter a Valid Option."; break;
 		}
 
-		char yesNo = inputChar("\n\n\tWould You Like to Convert More Temperatures? (Y/N): ", static_cast<string>("YN"));
+		char yesNo = inputChar("\n\n\tWould You Like to Convert More Temperatures? (Y/N): ", static_cast<string>("YN")); // prompts user if they want to convert more temperatures
 
 		if (yesNo == 'N') {
 		
@@ -396,15 +400,15 @@ void avgTestScores(){
 	
 	const int SIZE = 3;
 	double sum = 0.0;
-	double scores [SIZE];
+	double scores [SIZE]; // initializes a double array with a size of 3
 
-		for (int i = 0; i < SIZE; i++){
+		for (int i = 0; i < SIZE; i++){ // prompts the user to input 3 scores and then adds those scores into the array
 		
 			cout << "\n\tEnter a score for score " << i + 1 << ": ";
 			cin >> scores[i];
 		}
 
-	auto calcAvg = [](double *scores, double sum) {
+	auto calcAvg = [](double *scores, double sum) { // lambda function to calculate the average
 		
 		for (int i = 0; i < SIZE; i++){
 		
@@ -414,13 +418,13 @@ void avgTestScores(){
 		return sum / SIZE;
 	};
 	
-	double avg = calcAvg(scores, sum);
+	double avg = calcAvg(scores, sum); // calls the lambda
 
 	cout << fixed << setprecision(1);
 	cout << "\n\tThe average of the three scores is: " << avg;
 }
 
-void fullName(){
+void fullName(){ // why is this even here 
 
 	string name = inputString("\n\tEnter your name: ", true);
 
@@ -470,6 +474,7 @@ char chap4Menu() {
 	return inputChar("\n\tOption: ", static_cast<string>("ABCDX"));
 }
 
+// chapter functions start here
 void letterGrade(){
 	
 	bool maxScore = false;
@@ -477,10 +482,10 @@ void letterGrade(){
 
 	do{
 		
-		maxScore = false;
+		maxScore = false; // handles the input validation; if the score is higher than 100 or lower than 0, we loop
 		double score = inputDouble("\n\tEnter your numeric score (1 - 100): ", true);
 
-		if (score > 100) {
+		if (score > 100) { // big ass if statement that assigns letter grade based off the score entered 
 
 			cout << "\n\tError. Score needs to be below 100\n";
 			maxScore = true;
@@ -511,7 +516,7 @@ void letterGrade(){
 			maxScore = true;
 		}
 
-	}while(maxScore);
+	}while(maxScore); 
 	
 	cout << "\n\tYour letter grade is: " << gradeLetter;
 }
@@ -520,7 +525,7 @@ void leapYear(){
 	
 	int year = inputInteger("\n\tEnter a year: ", 0, 2026);
 
-	if (year % 4 == 0){
+	if (year % 4 == 0){ // uses the mod operator % 
 	
 		cout << "\n\tLeap Year (366 days).";
 	}
@@ -530,7 +535,7 @@ void leapYear(){
 	}
 }
 
-void simpleCalc(){
+void simpleCalc(){ // buncha lambda functions to handle math
 	
 	system("cls");
 
@@ -654,7 +659,7 @@ void shippingCost(){
 	
 	system("cls");
 
-	bool weightInvalid = false;
+	bool weightInvalid = false; // for input validation
 	double weight = 0.0;
 	double cost = 0.0;
 
@@ -663,7 +668,7 @@ void shippingCost(){
 	
 	do{
 		
-		weightInvalid = false;
+		weightInvalid = false; 
 		weight = inputDouble("\n\tEnter the weight of the package: ");
 
 		if (weight <= 0) {
@@ -695,12 +700,6 @@ void shippingCost(){
 }
 
 // CHAPTER 5 STARTS HERE
-
-//void sumOfNums();
-//void multiTable();
-//void inputVal();
-//void fileAvg();
-//void fileListNames();
 void chapter5() {
 
 	do {
@@ -713,7 +712,8 @@ void chapter5() {
 		case 'A': sumOfNums(); break;
 		case 'B': multiTable(); break;
 		case 'C': inputVal(); break;
-		case 'D': fileAvg();break;
+		case 'D': fileAvg(); break;
+		case 'E': fileListNames(); break;
 		default: cout << "\n\t\tERROR - Invalid option. Please re-enter."; break;
 		}
 
@@ -729,11 +729,11 @@ char chap5Menu() {
 
 	cout << "\n\tChapter 5: Loops and Files";
 	cout << "\n\t" << string(50, 196);
-	cout << "\n\tA. Letter Grade from Numeric Score";
-	cout << "\n\tB. Leap Year Checker";
-	cout << "\n\tC. Simple Calculator";
-	cout << "\n\tD. Shipping Costs";
-	cout << "\n\tE. Shipping Costs";
+	cout << "\n\tA. Sum of Numbers";
+	cout << "\n\tB. Multiplication Table (up to 5)";
+	cout << "\n\tC. Input Validation";
+	cout << "\n\tD. Text File Nums";
+	cout << "\n\tE. Write Names to Text File";
 	cout << "\n\t" << string(50, 196);
 	cout << "\n\tX. Exit";
 	cout << "\n\t" << string(50, 205);
@@ -741,16 +741,16 @@ char chap5Menu() {
 	return inputChar("\n\tOption: ", static_cast<string>("ABCDEX"));
 }
 
-
+// chapter functions start here
 void sumOfNums(){
 
 	system("cls");
 
 	const int SIZE = 5;
 	double num [SIZE];
-	double sum = 0.0;
+	double sum = 0.0; // creates a double array with a size of 5
 
-	for (int i = 0; i < SIZE; i++){
+	for (int i = 0; i < SIZE; i++){ // populates each index in the array with values
 		
 		cout << "\n\tEnter a number at index " << i << ": ";
 		cin >> num[i];
@@ -759,14 +759,14 @@ void sumOfNums(){
 	cout << "\n\t" << string(50, 196);
 	cout << "\n\tValues in the array: ";
 
-	for (int i = 0; i < SIZE; i++){
+	for (int i = 0; i < SIZE; i++){ // displays each value in the array
 	
 		cout << num[i] << " ";
 	}
 
 	cout << "\n\tSum of all values: ";
 	
-	for (int i = 0; i < SIZE; i++){
+	for (int i = 0; i < SIZE; i++){ // gets the sum of all values using the += operator
 		
 		sum += num[i];
 	}
@@ -778,9 +778,9 @@ void multiTable(){
 
 	system("cls");
 
-	const int rows = 12;
-	const int cols = 12; 
-	int table [rows][cols] = {
+	const int rows = 5;
+	const int cols = 5; 
+	int table [rows][cols] = { // 2d array
 	{1, 2, 3, 4, 5},
 	{2, 4, 6, 8 ,10},
 	{3, 6 ,9, 12, 15},
@@ -791,19 +791,171 @@ void multiTable(){
 	cout << "\n\tMultiplication Table (up to 5)";
 	cout << "\n\t" << string(100, 196);
 
+	cout << "\n\t";
+
+	for (int i = 0; i < rows; i++){ // uses a nested for loop to display the rows and columns 
+
+		for (int j = 0; j < cols; j++){
+		
+		cout << setw(4) << table[i][j];
+		}
+
+		cout << "\n\t";
+	}
+
 }
 
-void inputVal(){
+void inputVal(){ // do i even need to explain this one
 	
-	system("cls");
+	bool invalid = false;
+	int num = 0;
+
+	do{
+		
+		invalid = false;
+		system("cls");
+
+		cout << "\n\tInput Validation";
+		cout << "\n\t" << string(50, 196);
+
+		cout << "\n\tEnter a whole number 1-10: ";
+		cin >> num; 
+
+		if (num > 10){
+			
+			cout << "\n\tError. Number cannot be greater than 10.";
+			invalid = true;
+
+			cout << "\n\n\t";
+			system("pause");
+		}
+
+	}while(invalid);
+
+	cout << "\n\tWow! You know how to follow instructions, good job!";
 }
 
 void fileAvg(){
 	
 	system("cls");
+
+	cout << "\n\tText File Number Operations";
+	cout << "\n\t" << string(50, 196);
+
+	string fileName = inputString("\n\tEnter a file name to read (e.g. example.txt): ", false); // allows the user to choose a file to read 
+
+	fstream inFile(fileName); // creates the file with the file name the user entered
+
+	if(!inFile){ // input validation
+	
+		cout << "\n\tError. Could not open file.";
+		return;
+	}
+
+	int vals = 0;
+	int sum = 0;
+	int count = 0;
+	double avg = 0.0;
+
+	cout << "\n\tValues in file:";
+
+	while(inFile >> vals){ // while loop that handles all operations except the average calculation
+		
+		cout << " " << vals;
+		sum += vals;
+		count++;
+	}
+
+	cout << "\n\tSum of all numbers: " << sum;
+	avg = static_cast<double>(sum) / count; // converts the sum to a double to get a decimal answer
+	cout << "\n\tAverage of the numbers: " << avg;
+
+	inFile.close();
+
+	// inFile.clear(); // clears eofbit and failbit
+	// inFile.seekg(0, ios::beg); 
+	
+	// there are two method i could use here. i could put the contents of a second while loop in the first one, 
+	// or i could move the seek to the beginning and read the file again.
 }
 
 void fileListNames(){
 
 	system("cls");
+
+	cout << "\n\tFile Writer and Reader"; // menu 
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\t1. Create a new file and write to it";
+	cout << "\n\t2. Read an existing file";
+	cout << "\n\t" << string(50, 196);
+	cout << "\n\t0. Return";
+	cout << "\n\t" << string(50, 205);
+	int option = inputInteger("\n\tOption: ", 0, 2);
+
+	switch(option){
+	
+	case 0: return; 
+	// writing portion
+	case 1:{
+
+			string newFileName = "Unknown";
+			while (true) { // input validation with ifstream. if the file already exists, it reads the file to check if it's good and then returns true. 
+
+				newFileName = inputString("\n\tEnter a file name for the new file (e.g. example.txt): ", false);
+
+				ifstream testFile(newFileName);
+
+				if (testFile.good()) { // returns true if the file name exists
+
+					testFile.close();
+					cout << "\n\tError: '" << newFileName << "' already exists. Please choose a different name.\n";
+				}
+				else {
+
+					break;
+				}
+			}
+
+			ofstream outFile(newFileName); // creates the output file
+
+			if (!outFile) {
+
+				cout << "\n\tError. Could not open file. Please enter a valid file name.";
+				return;
+			}
+
+			string fileContents = inputString("\n\tEnter names into the file: ", true);
+
+			outFile << fileContents; // writes whatever was written into the string fileContents to the outFile
+			outFile.close();
+		} break;
+		// reading portion
+		case 2: { 
+			
+			string fileName = "Unknown";
+
+			fileName = inputString("\n\tEnter the name of the file you would like to read (e.g. example.txt): ", false);
+
+			ifstream inFile(fileName);
+
+			if (!inFile) { 
+
+				cout << "\n\tError. Could not open file. Please enter a valid file name.";
+				return;
+			}
+
+			string contents = "Unknown";
+
+			cout << "\n\tFile contents: ";
+			while (getline(inFile, contents)) {
+
+				cout << contents;
+			}
+
+			inFile.close();
+		}break;
+		default: cout << "\n\tError. Please choose a valid option."; break;
+	}
 }
+
+// NONE OF THIS WAS VIBECODED FUCK YOU LOL
